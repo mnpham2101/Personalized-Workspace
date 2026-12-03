@@ -1,0 +1,70 @@
+.book {
+  position: absolute;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+/* Right-hand page revealed under the cover. */
+.page {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 6px 6px 2px;
+  background:
+    linear-gradient(90deg, rgba(80, 50, 30, 0.18), transparent 8%),
+    repeating-linear-gradient(to bottom, transparent 0 13px, var(--color-rule) 13px 14px),
+    var(--color-parchment-100);
+  box-shadow: 0 10px 24px rgba(20, 8, 2, 0.45);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition-property: transform;
+  transition-timing-function: var(--ease-swing);
+}
+
+.cover[data-open='true'] {
+  transform: rotateY(-180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* Inside of the cover: becomes the left page once open. */
+.back {
+  transform: rotateY(180deg);
+  border-radius: 6px 2px 2px 6px;
+  background:
+    linear-gradient(270deg, rgba(80, 50, 30, 0.2), transparent 8%),
+    repeating-linear-gradient(to bottom, transparent 0 13px, var(--color-rule) 13px 14px),
+    var(--color-parchment-50);
+  box-shadow: 0 10px 24px rgba(20, 8, 2, 0.45);
+}
+
+.spine {
+  position: absolute;
+  top: 2%;
+  bottom: 2%;
+  left: -6px;
+  width: 12px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 5px,
+    #8d8a86 5px 7px,
+    #e7e3dc 7px 8px,
+    #6f6b66 8px 9px,
+    transparent 9px 12px
+  );
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.spine[data-visible='true'] {
+  opacity: 1;
+}

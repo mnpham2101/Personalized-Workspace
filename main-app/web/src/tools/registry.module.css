@@ -1,0 +1,15 @@
+.calendarView {
+  background: transparent;
+}
+
+.calendarBackdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.calendarCard {
+  position: fixed;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lifted);
+}

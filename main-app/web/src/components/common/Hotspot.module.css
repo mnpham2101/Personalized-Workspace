@@ -1,0 +1,55 @@
+.hotspot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  transition: box-shadow 220ms var(--ease-out-soft), background-color 220ms;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  outline: none;
+  background: rgba(255, 200, 130, 0.08);
+  box-shadow: var(--glow-hotspot);
+}
+
+.label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  translate: -50% 4px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(42, 20, 11, 0.85);
+  color: var(--color-parchment-50);
+  font: 600 14px/1.4 var(--font-ui);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms, translate 180ms var(--ease-out-soft);
+}
+
+.label[data-placement='below'] {
+  bottom: auto;
+  top: calc(100% + 10px);
+  translate: -50% -4px;
+}
+
+.hotspot:hover .label,
+.hotspot:focus-visible .label {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* While a zoom runs the hotspots are inert and invisible. */
+.hotspot[aria-disabled='true'],
+.hotspot[aria-disabled='true']:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+.hotspot[aria-disabled='true'] .label {
+  opacity: 0;
+}

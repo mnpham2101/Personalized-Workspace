@@ -1,0 +1,24 @@
+{
+  "name": "study-tracking-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive study roadmap tracker — SVG to Markdown to React",
+  "scripts": {
+    "build": "esbuild src/frontend/index.tsx --bundle --outfile=demo/dist/bundle.js --loader:.tsx=tsx --loader:.ts=ts --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" && node -e \"require('fs').copyFileSync('demo/index.html','demo/dist/index.html')\"",
+    "dev": "esbuild src/frontend/index.tsx --bundle --outfile=demo/dist/bundle.js --loader:.tsx=tsx --loader:.ts=ts --target=es2020 --servedir=demo/dist --serve=8766 --define:process.env.NODE_ENV=\\\"development\\\"",
+    "serve": "python demo/server.py",
+    "generate-md": "python scripts/svg_parser.py",
+    "parse-all": "python scripts/svg_parser.py --all",
+    "start": "npm run build && npm run serve"
+  },
+  "dependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.5.0"
+  }
+}

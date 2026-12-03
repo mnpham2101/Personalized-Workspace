@@ -1,0 +1,312 @@
+/* Enlarged paper desk calendar. Sizes use container units so it scales with the card. */
+.root {
+  container-type: size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--color-ink-900);
+  font-family: var(--font-display);
+}
+
+.paper {
+  --u: min(1cqi, 1.19cqh); /* 1% of card width at the nominal 236:198 aspect */
+  --pad: calc(var(--u) * 4.2);
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: calc(var(--u) * 7.5) var(--pad) calc(var(--u) * 3);
+  border-radius: var(--radius-sm);
+  background:
+    /* faint fibre grain */
+    repeating-linear-gradient(93deg, rgba(139, 116, 98, 0.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(2deg, rgba(139, 116, 98, 0.03) 0 1px, transparent 1px 6px),
+    /* warm lamp-side vignette */
+    radial-gradient(120% 90% at 85% 10%, rgba(242, 166, 90, 0.12), transparent 60%),
+    radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(154, 92, 50, 0.16)),
+    linear-gradient(180deg, var(--color-parchment-50), var(--color-parchment-100) 70%, var(--color-parchment-200));
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 116, 98, 0.25),
+    inset 0 -1.2cqh 2cqh rgba(154, 92, 50, 0.08);
+}
+
+/* ---------- Ring binding ---------- */
+.binding {
+  position: absolute;
+  top: 0;
+  left: var(--pad);
+  right: var(--pad);
+  height: calc(var(--u) * 6);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-inline: calc(var(--u) * 2);
+}
+
+/* Punched hole + metal loop */
+.ring {
+  position: relative;
+  width: calc(var(--u) * 1.5);
+  height: 100%;
+}
+
+.ring::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--u) * 1.5);
+  height: calc(var(--u) * 1.5);
+  transform: translate(-50%, 0);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, var(--color-walnut-900), var(--color-walnut-600));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ring::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * -1.2);
+  width: calc(var(--u) * 0.9);
+  height: calc(var(--u) * 6.4);
+  transform: translateX(-50%);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #6f6a63, #e9e4da 35%, #b9b2a6 55%, #5d5750);
+  box-shadow: 0 1px 2px rgba(20, 8, 2, 0.45);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * 1.5);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--u) * 1) calc(var(--u) * 3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: max(22px, calc(var(--u) * 8.5));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--color-ink-900);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.8);
+  font-family: var(--font-ui);
+}
+
+.navButton,
+.todayButton {
+  display: inline-grid;
+  place-items: center;
+  height: max(28px, calc(var(--u) * 4.6));
+  padding: 0;
+  border: 1px solid rgba(139, 116, 98, 0.55);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(234, 217, 184, 0.55));
+  color: var(--color-ink-600);
+  box-shadow: 0 1px 2px rgba(42, 20, 11, 0.12);
+  transition:
+    transform 140ms var(--ease-out-soft),
+    background-color 140ms,
+    color 140ms;
+}
+
+.navButton {
+  width: max(28px, calc(var(--u) * 4.6));
+}
+
+.navButton svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.todayButton {
+  padding-inline: max(10px, calc(var(--u) * 1.8));
+  font-size: max(12px, calc(var(--u) * 1.9));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.navButton:hover,
+.todayButton:hover {
+  color: var(--color-ink-900);
+  background: var(--color-parchment-50);
+  transform: translateY(-1px);
+}
+
+.navButton:active,
+.todayButton:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.navButton:focus-visible,
+.todayButton:focus-visible,
+.day:focus-visible {
+  outline: 2px solid var(--color-sunset-700);
+  outline-offset: 2px;
+}
+
+.sketch {
+  flex: none;
+  width: calc(var(--u) * 17);
+  height: auto;
+  margin-top: calc(var(--u) * -1.5);
+  color: #8a6a4a;
+  opacity: 0.85;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.weekday {
+  padding-bottom: calc(var(--u) * 0.8);
+  border-bottom: 1px solid rgba(139, 116, 98, 0.45);
+  font-family: var(--font-display);
+  font-size: max(12px, calc(var(--u) * 2.6));
+  font-weight: 600;
+  color: var(--color-ink-600);
+  text-align: center;
+}
+
+.weekendHead {
+  color: var(--color-sunset-700);
+}
+
+.cell {
+  padding: calc(var(--u) * 0.3);
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px dashed rgba(139, 116, 98, 0.18);
+}
+
+.weekend {
+  background: rgba(232, 137, 74, 0.06);
+}
+
+.day {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: min(100%, max(28px, calc(var(--u) * 6.4)));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: max(14px, calc(var(--u) * 3.6));
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ink-900);
+  transition:
+    background-color 140ms,
+    transform 140ms var(--ease-out-soft);
+}
+
+.day:hover {
+  background: rgba(205, 180, 138, 0.35);
+}
+
+.weekend .day {
+  color: var(--color-ink-600);
+}
+
+.outside .day {
+  color: var(--color-ink-400);
+  opacity: 0.45;
+}
+
+/* Hand-inked ring around the selected day */
+.selected::after {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border: 2px solid var(--color-sunset-700);
+  border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.day.today,
+.weekend .day.today,
+.outside .day.today {
+  background: var(--color-red-calendar);
+  color: #fff;
+  opacity: 1;
+  box-shadow:
+    0 1px 3px rgba(110, 42, 24, 0.45),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.15);
+}
+
+.day.today:hover {
+  background: #b32f26;
+}
+
+.today.selected::after {
+  border-color: var(--color-red-calendar);
+}
+
+/* ---------- Note ---------- */
+.note {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 1.2);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.5);
+  min-height: calc(var(--u) * 6);
+  border-top: 1px solid rgba(139, 116, 98, 0.35);
+  background: repeating-linear-gradient(180deg, transparent 0 calc(var(--u) * 2.8), var(--color-rule) calc(var(--u) * 2.8) calc(var(--u) * 2.8 + 1px));
+  font-family: var(--font-hand);
+  color: var(--color-ink-600);
+}
+
+.note p {
+  margin: 0;
+}
+
+.noteDate {
+  font-size: max(16px, calc(var(--u) * 3.4));
+  font-weight: 700;
+  color: var(--color-ink-900);
+}
+
+.noteBody {
+  font-size: max(15px, calc(var(--u) * 3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navButton,
+  .todayButton,
+  .day {
+    transition: none;
+  }
+}

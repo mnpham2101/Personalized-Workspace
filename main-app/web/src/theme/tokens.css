@@ -1,0 +1,52 @@
+/* Design tokens sampled from the desk scene (tmp/Designer.png). Mirrored in tokens.ts. */
+:root {
+  /* Wood & leather */
+  --color-walnut-900: #2a140b;
+  --color-walnut-800: #3a1e12;
+  --color-walnut-600: #6b3a20;
+  --color-walnut-400: #9a5c32;
+  --color-leather-700: #6e2a18;
+  --color-leather-500: #8a3a22;
+  --color-leather-300: #b86a43;
+
+  /* Paper */
+  --color-parchment-50: #fbf5e8;
+  --color-parchment-100: #f4e9d3;
+  --color-parchment-200: #ead9b8;
+  --color-parchment-400: #cdb48a;
+  --color-ink-900: #2b1d16;
+  --color-ink-600: #5a4334;
+  --color-ink-400: #8b7462;
+  --color-rule: rgba(120, 150, 190, 0.35);
+
+  /* Accents */
+  --color-brass-300: #e2b86a;
+  --color-brass-500: #c08a3e;
+  --color-brass-700: #8a5a22;
+  --color-sunset-400: #f2a65a;
+  --color-sunset-500: #e8894a;
+  --color-sunset-700: #b8562a;
+  --color-olive-700: #3f4a2c;
+  --color-cypress-600: #4f5d2f;
+  --color-red-calendar: #c8372d;
+  --color-lamp-glow: rgba(255, 190, 110, 0.55);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  --font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* Shape & depth */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 6px 18px rgba(42, 20, 11, 0.25);
+  --shadow-lifted: 0 24px 60px rgba(20, 8, 2, 0.55), 0 8px 18px rgba(20, 8, 2, 0.35);
+  --glow-hotspot: 0 0 0 2px rgba(242, 166, 90, 0.85), 0 0 28px 6px rgba(255, 190, 110, 0.55);
+
+  /* Motion */
+  --ease-camera: cubic-bezier(0.65, 0, 0.25, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swing: cubic-bezier(0.55, 0.05, 0.3, 1.05);
+}

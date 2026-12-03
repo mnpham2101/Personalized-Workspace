@@ -1,0 +1,458 @@
+/* Open spiral notebook on the leather desk mat (FE-04). */
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 70% 60% at 14% 6%, var(--color-lamp-glow), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 45%, rgba(20, 8, 2, 0.7) 100%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 5px),
+    var(--color-leather-700);
+}
+
+.stage {
+  /* Keep the top-right corner clear for the fixed close button. */
+  padding: 72px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.spread {
+  position: relative;
+  width: min(94vw, calc(86vh * 1.5), calc((100vh - 170px) * 1.5));
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  perspective: 2600px;
+  /* Ruled line height drives every text size so writing sits on the lines. */
+  --line: 2.55cqw;
+  --margin-x: 12%;
+}
+
+/* Kraft cover peeking out behind the pages. */
+.spread::before {
+  content: '';
+  position: absolute;
+  inset: -1.1cqw -1.3cqw;
+  border-radius: 1.2cqw;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.12), transparent 40%),
+    var(--color-parchment-400);
+  box-shadow: var(--shadow-lifted);
+}
+
+.sheets {
+  position: absolute;
+  inset: 0;
+}
+
+.fade {
+  animation: fade-in 320ms var(--ease-out-soft) both;
+}
+
+/* ---------- Pages ---------- */
+
+.page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  color: var(--color-ink-900);
+  font-family: var(--font-hand);
+  font-size: calc(var(--line) * 0.78);
+  line-height: var(--line);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(var(--margin-x) - 1px),
+      rgba(200, 55, 45, 0.55) calc(var(--margin-x) - 1px),
+      rgba(200, 55, 45, 0.55) calc(var(--margin-x) + 1px),
+      transparent calc(var(--margin-x) + 1px)
+    ),
+    var(--color-parchment-50);
+}
+
+/* Ruled lines below the title band. */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--line) * 3) 0 calc(var(--line) * 1.2) 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line) - 1px),
+    var(--color-rule) calc(var(--line) - 1px),
+    var(--color-rule) var(--line)
+  );
+  pointer-events: none;
+}
+
+/* Curvature: pages dip into shadow as they near the spine. */
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.left {
+  left: 0;
+  border-radius: 0.6cqw 0 0 0.6cqw;
+  box-shadow: inset 1px 0 0 rgba(43, 29, 22, 0.08);
+}
+
+.left::after {
+  background:
+    linear-gradient(to left, rgba(43, 29, 22, 0.28), rgba(43, 29, 22, 0.08) 6%, transparent 16%),
+    linear-gradient(to right, rgba(43, 29, 22, 0.06), transparent 4%);
+}
+
+.right {
+  left: 50%;
+  border-radius: 0 0.6cqw 0.6cqw 0;
+}
+
+.right::after {
+  background:
+    linear-gradient(to right, rgba(43, 29, 22, 0.28), rgba(43, 29, 22, 0.08) 6%, transparent 16%),
+    linear-gradient(to left, rgba(43, 29, 22, 0.06), transparent 4%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: var(--line) 7% 0 calc(var(--margin-x) + 3%);
+}
+
+.left .content {
+  padding-right: 10%;
+}
+
+.right .content {
+  padding-left: calc(var(--margin-x) + 3%);
+}
+
+.header {
+  height: calc(var(--line) * 2);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: calc(var(--line) * 1.25);
+  font-weight: 700;
+  line-height: calc(var(--line) * 1.6);
+  color: var(--color-ink-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.date {
+  flex: none;
+  color: var(--color-ink-600);
+  line-height: calc(var(--line) * 1.2);
+}
+
+.line {
+  margin: 0;
+}
+
+.conceptName {
+  font-weight: 700;
+  color: var(--color-leather-700);
+}
+
+.vocab {
+  margin: 0;
+}
+
+.vocabRow {
+  display: grid;
+  grid-template-columns: 22% 26% 1fr;
+  column-gap: 2%;
+  white-space: nowrap;
+}
+
+.vocabRow > * {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.term {
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: 0.85em;
+}
+
+.reading {
+  color: var(--color-ink-600);
+  font-size: 0.8em;
+}
+
+.meaning {
+  color: var(--color-ink-900);
+}
+
+.todo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.checkbox {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  color: var(--color-ink-600);
+}
+
+.done .todoText {
+  color: var(--color-ink-400);
+  text-decoration: line-through;
+  text-decoration-color: rgba(43, 29, 22, 0.55);
+}
+
+.sketch {
+  position: absolute;
+  left: calc(var(--margin-x) + 8%);
+  right: 14%;
+  bottom: calc(var(--line) * 1.6);
+  height: calc(var(--line) * 6.5);
+  width: auto;
+  color: var(--color-ink-600);
+  opacity: 0.85;
+}
+
+.pageNumber {
+  position: absolute;
+  bottom: calc(var(--line) * 0.15);
+  z-index: 1;
+  color: var(--color-ink-400);
+  font-size: calc(var(--line) * 0.7);
+}
+
+.left .pageNumber {
+  left: 5%;
+}
+
+.right .pageNumber {
+  right: 5%;
+}
+
+/* ---------- Spiral binding ---------- */
+
+.spiral {
+  position: absolute;
+  z-index: 3;
+  top: 1.6cqw;
+  bottom: 1.6cqw;
+  left: 50%;
+  width: 5cqw;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.ring {
+  position: relative;
+  height: 1.25cqw;
+  margin: 0 0.6cqw;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    #f4f1ea 0%,
+    #c9c6bf 30%,
+    #7d7a74 58%,
+    #4a4844 75%,
+    #b9b6ae 100%
+  );
+  box-shadow:
+    0 0.25cqw 0.35cqw rgba(20, 8, 2, 0.45),
+    inset 0 0.1cqw 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Punched holes the ring passes through. */
+.ring::before,
+.ring::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  width: 0.9cqw;
+  height: 0.9cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #3a2a20, #1a0f09);
+  transform: translateY(-50%);
+}
+
+.ring::before {
+  left: -0.25cqw;
+}
+
+.ring::after {
+  right: -0.25cqw;
+}
+
+/* ---------- Turning leaf (FE-04.2) ---------- */
+
+.leaf {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation-duration: var(--turn-ms);
+  animation-timing-function: var(--ease-swing);
+  animation-fill-mode: both;
+}
+
+.leafForward {
+  left: 50%;
+  transform-origin: left center;
+  animation-name: turn-forward;
+}
+
+.leafBackward {
+  left: 0;
+  transform-origin: right center;
+  animation-name: turn-backward;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.faceBack {
+  transform: rotateY(180deg);
+}
+
+.face > .page {
+  left: 0;
+  width: 100%;
+}
+
+/* Light falling across the lifted paper. */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to right, rgba(43, 29, 22, 0.35), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  animation: shade var(--turn-ms) var(--ease-swing) both;
+}
+
+.faceBack::after {
+  background: linear-gradient(to left, rgba(43, 29, 22, 0.35), transparent 70%);
+}
+
+@keyframes turn-forward {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes turn-backward {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes shade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Navigation ---------- */
+
+.nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.5%;
+}
+
+.navButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(226, 184, 106, 0.55);
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle at 35% 30%, var(--color-brass-300), var(--color-brass-500) 60%, var(--color-brass-700));
+  color: var(--color-walnut-900);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out-soft),
+    opacity 160ms var(--ease-out-soft);
+}
+
+.navButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.navButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.navButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .face::after {
+    animation: none;
+  }
+
+  .navButton {
+    transition: opacity 120ms linear;
+  }
+}

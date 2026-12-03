@@ -1,0 +1,39 @@
+.view {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fade-in var(--enter-ms, 320ms) var(--ease-out-soft) both;
+}
+
+.view[data-leaving='true'] {
+  animation: fade-out var(--leave-ms, 260ms) ease-in both;
+  pointer-events: none;
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}

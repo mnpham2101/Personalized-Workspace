@@ -1,0 +1,288 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-parchment-50);
+  font-family: var(--font-ui);
+  background: var(--color-walnut-900);
+}
+
+/* Cover fit matching the end of the camera dolly; width/aspect-ratio set inline. */
+.wallpaper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(42, 20, 11, 0.18) 0%, transparent 14%),
+    linear-gradient(to top, rgba(42, 20, 11, 0.5) 0%, rgba(42, 20, 11, 0.18) 22%, transparent 40%);
+}
+
+/* ---- Top bar ---- */
+
+.topBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 44px;
+  margin: 18px 80px 0 18px; /* leave the top-right corner for the close button */
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(42, 20, 11, 0.42);
+  border: 1px solid rgba(226, 184, 106, 0.18);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-brass-300);
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clockDate {
+  color: var(--color-parchment-200);
+}
+
+.clockTime {
+  font-weight: 600;
+  color: var(--color-parchment-50);
+}
+
+/* ---- Greeting ---- */
+
+.centre {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 12vh;
+  text-align: center;
+  animation: rise 700ms var(--ease-out-soft) 120ms both;
+}
+
+.greeting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6.5vw, 5.5rem);
+  line-height: 1.05;
+  color: var(--color-parchment-50);
+  text-shadow:
+    0 2px 18px rgba(42, 20, 11, 0.55),
+    0 1px 3px rgba(42, 20, 11, 0.45);
+}
+
+.longDate {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-style: italic;
+  color: var(--color-parchment-100);
+  text-shadow: 0 1px 10px rgba(42, 20, 11, 0.6);
+}
+
+/* ---- Dock ---- */
+
+.dockArea {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px 22px;
+}
+
+.status {
+  min-height: 1.6em;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--color-parchment-50);
+  text-shadow: 0 1px 8px rgba(42, 20, 11, 0.7);
+}
+
+.dock {
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom, rgba(244, 233, 211, 0.2), rgba(58, 30, 18, 0.4));
+  border: 1px solid rgba(226, 184, 106, 0.3);
+  box-shadow:
+    var(--shadow-lifted),
+    inset 0 1px 0 rgba(251, 245, 232, 0.25);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  animation: rise 700ms var(--ease-out-soft) 220ms both;
+}
+
+.dockList {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dockItem {
+  display: flex;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 84px;
+  padding: 8px 4px 6px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-parchment-50);
+  font: inherit;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 220ms var(--ease-out-soft);
+  will-change: transform;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--color-parchment-50);
+  box-shadow:
+    0 6px 14px rgba(20, 8, 2, 0.4),
+    inset 0 1px 0 rgba(251, 245, 232, 0.35);
+}
+
+/* Soft glow ring, animated with opacity only. */
+.icon::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 17px;
+  box-shadow: 0 0 0 2px var(--color-brass-300), 0 0 18px 4px rgba(242, 166, 90, 0.55);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out-soft);
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(20, 8, 2, 0.8);
+}
+
+/* Indicator dot under the selected tile. */
+.tile::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--color-brass-300);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out-soft);
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: translateY(-10px) scale(1.14);
+}
+
+.tile:active {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.tile:focus-visible {
+  outline: none;
+}
+
+.tile:focus-visible .icon::after,
+.tile[data-selected='true'] .icon::after {
+  opacity: 1;
+}
+
+.tile[data-selected='true']::after {
+  opacity: 1;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 560px) {
+  .tile {
+    width: 60px;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .centre,
+  .dock {
+    animation: none;
+  }
+
+  .tile,
+  .tile::after,
+  .icon::after {
+    transition: none;
+  }
+
+  .tile:hover,
+  .tile:focus-visible,
+  .tile:active {
+    transform: none;
+  }
+}

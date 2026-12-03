@@ -1,0 +1,19 @@
+{
+  "id": "study-tracking-tools",
+  "name": "Study Tracker",
+  "port": 8765,
+  "build": ["npm", "run", "build"],
+  "serve": ["python", "demo/server.py", "--no-open", "--port", "{port}"],
+  "health": "/api/list",
+  "actions": {
+    "parse-one": {
+      "label": "Parse one study plan (SVG)",
+      "input": "svg",
+      "command": ["python", "scripts/svg_parser.py", "{assets}/{svg}", "{markdowns}/{stem}.md"]
+    },
+    "parse-all": {
+      "label": "Parse all study plans",
+      "command": ["python", "scripts/svg_parser.py", "--all"]
+    }
+  }
+}
